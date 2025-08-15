@@ -1,157 +1,517 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
-    <head>
-
-        <title>Old School Cassette Player with HTML5 Audio</title>
-
-        <meta charset="UTF-8" />
-
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
-
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-        <meta name="description" content="Old School Cassette Player with HTML5 Audio: Vintage format meets modern web tech: an HTML5 audio player with realistic controls" />
-
-        <meta name="keywords" content="cassette, html5, audio, player, css3, buttons, sounds, vintage, old school, javascript, jquery" />
-
-        <meta name="author" content="Codrops" />
-
-        <link rel="shortcut icon" href="../favicon.ico"> 
-
-        <link rel="stylesheet" type="text/css" href="css/demo.css" />
-
-        <link rel="stylesheet" type="text/css" href="css/style.css" />
-
-		<link rel="stylesheet" type="text/css" href="css/knobKnob.css" />
-
-		<script type="text/javascript" src="js/modernizr.custom.69142.js"></script> 
-
-    </head>
-
-    <body>
-
-		<div class="vc-orientation-hint" id="orientationHint">
-			<div class="vc-hint-content">
-				<span class="vc-rotate-icon">📱</span>
-				<p>建议旋转设备获得更佳体验</p>
-				<button onclick="this.parentElement.parentElement.style.display='none'">继续</button>
-			</div>
-		</div>
-
-        <div class="container">
-
-		
-
-			<!-- Codrops top bar --><!--/ Codrops top bar -->
-
-			
-
-			<header>
-
-			
-
-				<h1><span>2025年洛天依流光协奏全息演唱会</span> by fufu</h1>
-
-				<h2>Vintage format meets modern web tech: an HTML5 audio player with realistic controls <br /><strong>Best viewed &amp; listened to in modern browsers</strong></h2>
-
-
-
-				
-
-				<div class="support-note"><!-- let's check browser support with modernizr -->
-
-					<span class="no-cssanimations">CSS animations are not supported in your browser</span>
-
-					<span class="no-csstransforms">CSS transforms are not supported in your browser</span>
-
-					<span class="no-csstransforms3d">CSS 3D transforms are not supported in your browser</span>
-
-					<span class="no-csstransitions">CSS transitions are not supported in your browser</span>
-
-					<span class="note-ie">Sorry, only modern browsers.</span>
-
-				</div>
-
-				
-
-			</header>
-
-
-
-			<div id="vc-container" class="vc-container">
-
-				<div class="vc-tape-wrapper">
-
-					<div class="vc-tape">
-
-						<div class="vc-tape-back">
-
-							<div class="vc-tape-wheel vc-tape-wheel-left"><div></div></div>
-
-							<div class="vc-tape-wheel vc-tape-wheel-right"><div></div></div>
-
-						</div>
-
-						<div class="vc-tape-front vc-tape-side-a">
-
-							<span>A</span>
-
-						</div>
-
-						<div class="vc-tape-front vc-tape-side-b">
-
-							<span>B</span>
-
-						</div>
-
-					</div>
-
-				</div>
-
-				<div class="vc-loader"></div>
-
-			</div><!-- //vc-container -->
-
-		
-
-		
-
-
-
-	</div><!-- //container -->
-
-		
-
-		<script src="http://www.jq22.com/jquery/1.7.2/jquery.min.js"></script>
-
-		<!-- KnobKnob by Martin Angelov : https://github.com/martinaglv/KnobKnob -->
-
-		<script src="js/transform.js"></script>
-
-		<script src="js/knobKnob.jquery.js"></script>
-
-
-
-		<script type="text/javascript" src="js/jquery.cassette.js"></script>
-
-		<script type="text/javascript">	
-
-			$(function() {
-
-				
-
-				$( '#vc-container' ).cassette();
-
-						
-
-				});
-
-		</script>
-
-		<script src="js/responsive.js"></script>
-
-    </body>
-
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博磁带播放器 - by fufu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100vh;
+            overflow: hidden; /* 禁用滚动 */
+            position: fixed;
+            width: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #66ccff 0%, #4da6d9 50%, #3d8fb3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            position: relative;
+        }
+
+        /* 简化背景装饰 */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: drift 15s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-40px, -40px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 380px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 25px 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar-container {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #66ccff, #4da6d9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(102, 204, 255, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .avatar-container:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 35px rgba(102, 204, 255, 0.4);
+        }
+
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .avatar-placeholder {
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .highlight {
+            color: #66ccff;
+            font-weight: 700;
+        }
+
+        .description {
+            color: #5a6c7d;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .concept-preview {
+            background: #f8f9fa;
+            border: 2px dashed #66ccff;
+            border-radius: 12px;
+            padding: 30px 15px;
+            margin: 20px 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .concept-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(102, 204, 255, 0.2);
+            border-color: #4da6d9;
+        }
+
+        .concept-preview:active {
+            transform: translateY(0);
+        }
+
+        .concept-placeholder {
+            color: #66ccff;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .concept-placeholder::before {
+            content: '��️';
+            font-size: 32px;
+            opacity: 0.6;
+        }
+
+        .concept-placeholder::after {
+            content: '点击查看大图';
+            position: absolute;
+            bottom: -20px;
+            font-size: 11px;
+            color: #8892b0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .concept-preview:hover .concept-placeholder::after {
+            opacity: 1;
+        }
+
+        /* 概念图实际图片样式 */
+		.concept-image {
+			width: 100%;
+			/* max-height: 120px; */ /* <-- 删除或注释掉这一行 */
+			object-fit: cover;
+			border-radius: 8px;
+		}
+
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #66ccff, #4da6d9);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 15px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 8px rgba(102, 204, 255, 0.4); }
+            100% { box-shadow: 0 0 16px rgba(102, 204, 255, 0.7); }
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #8892b0;
+            font-size: 12px;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            z-index: 1001;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .modal-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px 20px 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 400px) {
+            .container {
+                margin: 10px;
+                padding: 20px 15px;
+                max-width: calc(100vw - 20px);
+            }
+            
+            h1 {
+                font-size: 16px;
+            }
+            
+            .description {
+                font-size: 13px;
+            }
+            
+            .concept-preview {
+                padding: 25px 12px;
+            }
+
+            .avatar-container {
+                width: 50px;
+                height: 50px;
+            }
+
+            .modal {
+                padding: 10px;
+            }
+
+            .modal-close {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* 加载动画 */
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 60px;
+            height: 16px;
+            margin-left: 8px;
+        }
+
+        .loading-dots div {
+            position: absolute;
+            top: 6px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+
+        .loading-dots div:nth-child(1) {
+            left: 6px;
+            animation: dots1 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(2) {
+            left: 6px;
+            animation: dots2 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(3) {
+            left: 24px;
+            animation: dots2 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(4) {
+            left: 42px;
+            animation: dots3 0.6s infinite;
+        }
+
+        @keyframes dots1 {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes dots3 {
+            0% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+
+        @keyframes dots2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(18px, 0); }
+        }
+
+        /* 防止内容选中 */
+        .concept-preview * {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="avatar-container">
+            <!-- 取消注释下面这行来显示头像图片 -->
+            <img src="images/preview/avatar.png" alt="头像" class="avatar-image">
+        </div>
+        
+        <h1>恭喜你发现了<span class="highlight">隐藏功能入口</span></h1>
+        
+        <p class="description">
+            但该功能目前还在锐意开发（画饼）中，<br>成品页面大致为：
+        </p>
+        
+        <div class="concept-preview" onclick="openModal()">
+            <img src="images/preview/concept.png" alt="产品概念图" class="concept-image">
+        </div>
+        
+        <p class="description">
+            也许过段时间再来就能看到了！
+        </p>
+        
+        <div class="status-badge">
+            开发中
+            <div class="loading-dots">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            🕊️咕咕咕，在摸了在摸了🕊️
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="imageModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img id="modalImage" src="images/preview/concept.png" alt="产品概念图预览" class="modal-image">
+            <div class="modal-title">产品功能概念图预览</div>
+        </div>
+    </div>
+
+    <script>
+        // 模态框控制
+        function openModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            // 检查是否有实际的概念图
+            const conceptImage = document.querySelector('.concept-image');
+            
+            if (conceptImage && conceptImage.style.display !== 'none') {
+                // 如果有实际图片，显示图片
+                modalImage.src = conceptImage.src;
+            } else {
+                // 如果没有图片，显示占位符信息
+                modalImage.style.display = 'none';
+                // 可以在这里添加纯文本的概念描述
+                const modalContent = document.querySelector('.modal-content');
+                modalContent.innerHTML = `
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                    <div style="padding: 60px 40px; text-align: center; color: #66ccff;">
+                        <div style="font-size: 48px; margin-bottom: 20px;">��️</div>
+                        <h3 style="color: #2c3e50; margin-bottom: 15px;">概念图预览</h3>
+                        <p style="color: #5a6c7d; line-height: 1.6;">
+                            这里将展示完整的产品功能概念图<br>
+                            包含界面设计、功能布局等详细内容
+                        </p>
+                    </div>
+                `;
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            // 如果点击的是模态框内容区域，不关闭
+            if (event && event.target.closest('.modal-content') && event.target !== event.currentTarget) {
+                return;
+            }
+            
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'hidden'; // 保持页面锁定
+            
+            // 恢复模态框内容
+            setTimeout(() => {
+                const modalContent = document.querySelector('.modal-content');
+                modalContent.innerHTML = `
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                    <img id="modalImage" src="" alt="产品概念图预览" class="modal-image">
+                    <div class="modal-title">产品功能概念图预览</div>
+                `;
+            }, 300);
+        }
+
+        // 键盘事件监听
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // 防止页面滚动
+        document.addEventListener('touchmove', function(event) {
+            event.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('wheel', function(event) {
+            event.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
 </html>

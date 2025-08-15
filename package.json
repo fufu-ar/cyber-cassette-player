@@ -2,7 +2,6 @@
   "name": "cyber-cassette-player",
   "version": "1.0.0",
   "author": "fufu",
-  "homepage": "https://fufu-ar.github.io/ar-deploy/cyber-cassette-player",
   "scripts": {
     "start": "npx http-server ./"
   },
